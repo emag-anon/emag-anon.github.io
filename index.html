@@ -9,7 +9,7 @@
     <title>EMAG</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%236f5aa8%22/><path d=%22M17 18h31v8H27v7h17v8H27v7h21v8H17z%22 fill=%22white%22/></svg>" />
     <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=31" />
+    <link rel="stylesheet" href="styles.css?v=32" />
     <script src="demo-data.js?v=24" defer></script>
     <script src="script.js?v=20" defer></script>
   </head>
@@ -86,11 +86,16 @@
               <img src="assets/images/real-robot-results.png?v=2" alt="Real-world task success rates for π₀.₅, FrameSamp+Modul, EMAG, and human performance. EMAG achieves 88.3% on Count Place, 63.3% on Block Unmask, 80.0% on Button Replay, and 77.2% overall." width="2400" height="1350" loading="lazy" decoding="async" />
             </a>
           </figure>
+          <div class="robot-data-layout">
           <figure class="main-figure platform-figure">
             <img src="assets/images/real-robot-platform.jpg" alt="Real-robot platform with an AgileX PiPER arm, wrist-mounted Intel RealSense D405 camera, external Intel RealSense L515 camera, and the Count Place, Button Replay, and Block Unmask workspaces." width="1500" height="1282" loading="lazy" decoding="async" />
           </figure>
           <section class="data-details" id="data-collection" aria-labelledby="data-collection-title">
-            <h3 id="data-collection-title">Full Data-Collection and Annotation Details</h3>
+            <div class="data-details-heading">
+              <h3 id="data-collection-title">Full Data-Collection and Annotation Details</h3>
+              <p class="data-scroll-hint" id="data-scroll-hint">Scroll within this panel to read the full details.</p>
+            </div>
+            <div class="data-details-scroll" role="region" aria-labelledby="data-collection-title" aria-describedby="data-scroll-hint" tabindex="0">
             <p class="data-details-intro">We collect 300 real-robot training episodes across three tasks and retain 297 after filtering. The same filtered dataset is used by all learned policies.</p>
 
             <h4>Data collection and sensing</h4>
@@ -119,7 +124,9 @@
 
             <h4>Temporal alignment and quality control</h4>
             <p>The masks are aligned with RGB observations, language subgoals, event keyframes, progress summaries, and action labels to construct the high- and low-level training datasets. We inspect mask-overlay videos and run automatic consistency checks. Initialization or correction prompts are revised when mask propagation fails.</p>
+            </div>
           </section>
+          </div>
         </div>
       </section>
 
