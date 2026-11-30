@@ -89,6 +89,17 @@ thead th { color: var(--muted); font-size: 14px; }
 .real-robot-results-figure { margin-top: 0; }
 .platform-figure { max-width: 900px; margin: 48px auto 0; }
 
+.data-details { max-width: 960px; margin: 64px auto 0; }
+.data-details h3 { text-align: center; text-wrap: balance; }
+.data-details h4 { margin: 32px 0 12px; font-size: 18px; }
+.data-details p { color: #404650; font-size: 16px; line-height: 1.85; }
+.data-details-intro { max-width: 760px; margin: 18px auto 28px; text-align: center; }
+.collection-table { min-width: 600px; font-size: 14px; }
+.collection-table th, .collection-table td { padding: 16px 14px; vertical-align: top; }
+.collection-table th:first-child { width: 18%; }
+.collection-table th:nth-child(2) { width: 18%; }
+.collection-table th:last-child, .collection-table td:last-child { text-align: left; }
+
 .video-section + .video-section { margin-top: 96px; padding-top: 72px; border-top: 1px solid var(--line); }
 .rollout-group + .rollout-group { margin-top: 56px; }
 .rollout-group-heading { margin-bottom: 18px; text-align: center; }
