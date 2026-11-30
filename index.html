@@ -9,7 +9,7 @@
     <title>EMAG</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%236f5aa8%22/><path d=%22M17 18h31v8H27v7h17v8H27v7h21v8H17z%22 fill=%22white%22/></svg>" />
     <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=29" />
+    <link rel="stylesheet" href="styles.css?v=30" />
     <script src="demo-data.js?v=24" defer></script>
     <script src="script.js?v=20" defer></script>
   </head>
@@ -36,7 +36,7 @@
           <p>Many real-world manipulation tasks are non-Markovian: the target of the current action may be determined by an event observed much earlier and therefore cannot be inferred from the current observation alone. Existing memory-augmented policies compress past observations into compact visual representations or textual summaries that track task progress, but do not jointly retain explicit event semantics and the visual evidence needed to re-ground a history-dependent target in the current scene.</p>
           <p>To address this issue, we introduce EMAG, which uses memory for semantic retrieval to identify which past events are relevant and for visual grounding to determine where the corresponding target is. Specifically, EMAG stores memory as captioned keyframes, pairing RGB snapshots of salient events with concise textual descriptions. Each caption serves as a semantic handle for memory retrieval, while the corresponding keyframe preserves the visual evidence needed for grounding.</p>
           <p>Given the task goal, progress summary, and recent observations, EMAG queries the stored captions to retrieve relevant memory entries, re-grounds the corresponding target in the current observation, and predicts an affordance map that specifies the target region to act on. The predicted affordance map modulates the visual features of a low-level vision-language-action (VLA) policy to guide action generation.</p>
-          <p>Across all 16 RoboMME tasks, EMAG achieves an average success rate of 73.4%, exceeding the strongest official RoboMME baseline by 28.9 percentage points. On three real-robot tasks requiring object counting, object permanence, and sequence imitation, EMAG achieves an average success rate of 77.2%.</p>
+          <p>Across all 16 RoboMME tasks, EMAG achieves an average success rate of 71.75%, exceeding the strongest official RoboMME baseline by 27.24 percentage points. On three real-robot tasks requiring object counting, object permanence, and sequence imitation, EMAG achieves an average success rate of 77.2%.</p>
         </div>
       </section>
 
@@ -51,27 +51,28 @@
       <section class="section container" id="robomme">
         <div class="experiment-block">
           <div class="experiment-heading">
-            <h2>RoboMME</h2>
+            <h2 id="robomme-title">RoboMME</h2>
           </div>
-          <div class="table-wrap">
-            <table class="results-table">
+          <p class="results-caption" id="robomme-caption">Success rates (%) on all 16 RoboMME tasks. Methods follow the order in RoboMME Table 3, followed by PonderPounce and EMAG.</p>
+          <p class="table-scroll-hint" id="robomme-scroll-hint">Scroll horizontally to view all tasks and the average.</p>
+          <div class="table-wrap" role="region" aria-labelledby="robomme-title" aria-describedby="robomme-scroll-hint" tabindex="0">
+            <table class="results-table" aria-describedby="robomme-caption robomme-notes">
               <thead>
-                <tr><th>Method</th><th>Counting</th><th>Permanence</th><th>Reference</th><th>Imitation</th><th>Average</th></tr>
+                <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="4">Counting</th><th scope="colgroup" colspan="4">Permanence</th><th scope="colgroup" colspan="4">Reference</th><th scope="colgroup" colspan="4">Imitation</th><th scope="col" rowspan="2">Average</th></tr>
+                <tr><th scope="col">Bin<br />Fill</th><th scope="col">Pick<br />Xtimes</th><th scope="col">Swing<br />Xtimes</th><th scope="col">Stop<br />Cube</th><th scope="col">Video<br />Unmask</th><th scope="col">Button<br />Unmask</th><th scope="col">Video<br />UnmaskS</th><th scope="col">Button<br />UnmaskS</th><th scope="col">Pick<br />Highlight</th><th scope="col">Video<br />Repick</th><th scope="col">Video<br />PlaceBtn</th><th scope="col">Video<br />PlaceOrd</th><th scope="col">Move<br />Cube</th><th scope="col">Insert<br />Peg</th><th scope="col">Pattern<br />Lock</th><th scope="col">Route<br />Stick</th></tr>
               </thead>
               <tbody>
-                <tr class="table-group"><th colspan="6">Oracle references</th></tr>
-                <tr><th>SimpleSG+Oracle</th><td>82.56</td><td>21.56</td><td>32.28</td><td>61.94</td><td>49.58</td></tr>
-                <tr><th>GroundSG+Oracle</th><td>83.86</td><td>93.31</td><td>95.17</td><td>63.98</td><td>84.08</td></tr>
-                <tr><th>AffordSG+Oracle (ours)</th><td>82.50</td><td>98.17</td><td>96.67</td><td>75.17</td><td><strong>88.13</strong></td></tr>
-                <tr class="table-group"><th colspan="6">Learned policies</th></tr>
-                <tr><th>SAM2Act+</th><td>35.33</td><td>26.00</td><td>16.83</td><td>7.33</td><td>21.37</td></tr>
-                <tr><th>MemER</th><td>48.83</td><td>53.17</td><td>38.00</td><td>29.50</td><td>42.38</td></tr>
-                <tr><th>FrameSamp+Modul</th><td>65.22</td><td>25.11</td><td>36.33</td><td>51.39</td><td>44.51</td></tr>
-                <tr><th>PonderPounce (9B)</th><td>74.67</td><td>62.83</td><td>72.17</td><td>33.67</td><td>60.83</td></tr>
-                <tr class="emag-row"><th>EMAG (ours)</th><td>77.50</td><td>70.17</td><td>79.67</td><td>66.33</td><td>73.42</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub><sup>†</sup></th><td>30.00</td><td>42.89</td><td>35.56</td><td>6.67</td><td>20.44</td><td>22.22</td><td>18.67</td><td>6.67</td><td>11.33</td><td>0.44</td><td>31.11</td><td>25.78</td><td>26.00</td><td>1.56</td><td>2.89</td><td>4.67</td><td>17.93</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub> w/ past actions<sup>†</sup></th><td>26.67</td><td>58.33</td><td>26.67</td><td>4.67</td><td>30.67</td><td>23.67</td><td>20.67</td><td>16.00</td><td>12.33</td><td>8.67</td><td>24.00</td><td>18.67</td><td>34.00</td><td>1.00</td><td>4.00</td><td>5.67</td><td>19.73</td></tr>
+                <tr><th scope="row">SAM2Act+<sup>†</sup></th><td>40.00</td><td>76.00</td><td>25.33</td><td>0.00</td><td>27.33</td><td>32.00</td><td>18.00</td><td>26.67</td><td>17.33</td><td>5.33</td><td>24.67</td><td>20.00</td><td>29.33</td><td>0.00</td><td>0.00</td><td>0.00</td><td>21.37</td></tr>
+                <tr><th scope="row">TTT+Expert<sup>†</sup></th><td>34.89</td><td>63.78</td><td>41.33</td><td>4.00</td><td>31.78</td><td>22.44</td><td>19.56</td><td>18.00</td><td>12.22</td><td>9.56</td><td>34.00</td><td>22.89</td><td>33.56</td><td>0.89</td><td>3.11</td><td>5.56</td><td>22.35</td></tr>
+                <tr><th scope="row">FrameSamp+Modul<sup>†</sup></th><td>39.56</td><td>87.33</td><td>92.00</td><td>42.00</td><td>32.67</td><td>25.11</td><td>24.44</td><td>18.22</td><td>22.89</td><td>30.44</td><td>60.00</td><td>32.00</td><td>77.78</td><td>7.56</td><td>53.56</td><td>66.67</td><td>44.51</td></tr>
+                <tr><th scope="row">PonderPounce (9B)<sup>‡</sup></th><td>50.67</td><td><strong>93.33</strong></td><td>72.00</td><td><strong>82.67</strong></td><td>94.67</td><td><strong>97.33</strong></td><td>25.33</td><td>34.00</td><td>85.33</td><td>40.67</td><td><strong>83.33</strong></td><td><strong>79.33</strong></td><td><strong>81.33</strong></td><td>6.00</td><td>12.67</td><td>34.67</td><td>60.83</td></tr>
+                <tr class="emag-row"><th scope="row">EMAG (ours)</th><td><strong>74.00</strong></td><td>78.00</td><td><strong>95.33</strong></td><td>40.67</td><td><strong>97.33</strong></td><td>80.00</td><td><strong>48.00</strong></td><td><strong>64.00</strong></td><td><strong>89.33</strong></td><td><strong>57.33</strong></td><td>82.67</td><td>72.00</td><td>79.33</td><td><strong>26.00</strong></td><td><strong>79.33</strong></td><td><strong>84.67</strong></td><td><strong>71.75</strong></td></tr>
               </tbody>
             </table>
           </div>
+          <p class="note" id="robomme-notes"><sup>†</sup> Results reported by RoboMME. <sup>‡</sup> Results reported by PonderPounce. Bold indicates the best result in each column.</p>
         </div>
 
         <div class="experiment-block real-robot-block" id="real-robot">

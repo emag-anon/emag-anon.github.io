@@ -67,9 +67,24 @@ th:first-child { text-align: left; }
 thead th { color: var(--muted); font-size: 14px; }
 .table-group th { padding: 20px 14px 8px; border-bottom: 1px solid var(--line); color: var(--muted); background: #fff; font-size: 13px; font-style: italic; font-weight: 550; letter-spacing: .01em; }
 .best, .emag-row { color: var(--accent); font-weight: 600; background: var(--accent-light); }
-.results-table { max-width: 920px; min-width: 760px; margin: 0 auto; }
-.results-table th:first-child { width: 25%; }
-.results-table th:not(:first-child), .results-table td:not(:first-child) { text-align: center; }
+.results-caption { max-width: 840px; margin: 0 auto 12px; text-align: center; font-size: 16px; }
+.table-scroll-hint { margin: 0 0 12px; color: var(--muted); font-size: 14px; text-align: center; }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.results-table { min-width: 1640px; margin: 0 auto; }
+.results-table th, .results-table td { padding: 14px 10px; white-space: nowrap; }
+.results-table thead th { text-align: center; }
+.results-table thead tr:first-child th { border-top: 2px solid var(--line); }
+.results-table thead tr:first-child th:first-child,
+.results-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 220px; background: #fff; text-align: left; border-right: 1px solid var(--line); }
+.results-table thead th[colspan] { border-left: 1px solid var(--line); }
+.results-table tbody td:nth-child(6),
+.results-table tbody td:nth-child(10),
+.results-table tbody td:nth-child(14),
+.results-table tbody td:last-child { border-left: 1px solid var(--line); }
+.results-table .emag-row { font-weight: 400; }
+.results-table .emag-row th { background: var(--accent-light); font-weight: 600; }
+.results-table strong { font-weight: 750; }
+.results-table sup { margin-left: 2px; }
 .note { max-width: 840px; margin: 20px auto 0; color: var(--muted); font-size: 14px; }
 .real-robot-results-figure { margin-top: 0; }
 .platform-figure { max-width: 900px; margin: 48px auto 0; }
