@@ -57,6 +57,9 @@ h3 { margin: 0; font-size: 22px; letter-spacing: -.025em; }
 .main-figure img { width: 100%; height: auto; }
 .wide-figure { width: 100%; max-width: 1040px; margin-right: auto; margin-left: auto; }
 
+.project-video { overflow: hidden; border-radius: 8px; background: #000; }
+.project-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
 .experiment-block + .experiment-block { margin-top: 52px; }
 .experiment-heading { text-align: center; }
 .experiment-heading p { margin: 0; color: var(--muted); font-size: 14px; }
